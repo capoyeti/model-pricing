@@ -19,17 +19,18 @@ if (c.unknown) alertUnpricedModel(model);
 record(c.usd, c.zar);
 ```
 
-Install without registry auth — but **never use the `github:` shorthand**: npm
-(and dependabot's lockfile regeneration under pnpm) records it as `git+ssh`,
-which fails on build machines without GitHub SSH keys (Vercel etc.).
+Install without registry auth — **always as the plain release-tarball URL**, in
+every repo regardless of package manager:
 
 ```json
-// npm repos (24Krazee, devpulse) — release tarball, plain HTTPS + integrity hash
 "@visibleprojects/model-pricing": "https://github.com/capoyeti/model-pricing/archive/refs/tags/v0.1.0.tar.gz"
-
-// pnpm repos (tabono) — explicit git+https (pnpm resolves it to a codeload tarball)
-"@visibleprojects/model-pricing": "git+https://github.com/capoyeti/model-pricing.git#v0.1.0"
 ```
+
+Never use a git spec (`github:` shorthand OR `git+https`): npm records git deps
+as `git+ssh` in the lockfile, and dependabot's lockfile regeneration rewrites
+even `git+https` resolutions to `git@github.com:` — both fail on build machines
+without GitHub SSH keys (Vercel etc.). The tarball URL is the one form every
+resolver passes through untouched.
 
 ## Updating prices
 
