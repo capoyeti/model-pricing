@@ -19,10 +19,16 @@ if (c.unknown) alertUnpricedModel(model);
 record(c.usd, c.zar);
 ```
 
-Install as a git dependency (public repo, no registry auth):
+Install without registry auth — but **never use the `github:` shorthand**: npm
+(and dependabot's lockfile regeneration under pnpm) records it as `git+ssh`,
+which fails on build machines without GitHub SSH keys (Vercel etc.).
 
 ```json
-"@visibleprojects/model-pricing": "github:capoyeti/model-pricing#v0.1.0"
+// npm repos (24Krazee, devpulse) — release tarball, plain HTTPS + integrity hash
+"@visibleprojects/model-pricing": "https://github.com/capoyeti/model-pricing/archive/refs/tags/v0.1.0.tar.gz"
+
+// pnpm repos (tabono) — explicit git+https (pnpm resolves it to a codeload tarball)
+"@visibleprojects/model-pricing": "git+https://github.com/capoyeti/model-pricing.git#v0.1.0"
 ```
 
 ## Updating prices
